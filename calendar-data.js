@@ -29,6 +29,7 @@ window.SFX_CALENDAR = {
     { "name": "Oyster Stout", "cat": "release", "date": "2027-01-21" },
     { "name": "$1 Happyness LTO", "cat": "lto", "start": "2027-01-24", "end": "2027-02-27", "slug": "happyness" },
     { "name": "Raingod", "cat": "release", "date": "2027-01-26" },
+    { "name": "Colourer & Shapyest", "cat": "release", "date": "2027-01-28" },
     { "name": "Exp #90", "cat": "exp", "date": "2027-01-29" },
     { "name": "Finland vs Canada Festival (Helsinki)", "cat": "event", "start": "2027-02-05", "end": "2027-02-06" },
     { "name": "Cannabis Terpene IPA", "cat": "release", "date": "2027-02-11" },
