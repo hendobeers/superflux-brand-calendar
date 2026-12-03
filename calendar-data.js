@@ -31,6 +31,7 @@ window.SFX_CALENDAR = {
     { "name": "Raingod", "cat": "release", "date": "2027-01-26" },
     { "name": "Exp #90", "cat": "exp", "date": "2027-01-29" },
     { "name": "Finland vs Canada Festival (Helsinki)", "cat": "event", "start": "2027-02-05", "end": "2027-02-06" },
+    { "name": "Cannabis Terpene IPA", "cat": "release", "date": "2027-02-11" },
     { "name": "$1 Colour & Shape LTO", "cat": "lto", "start": "2027-02-28", "end": "2027-03-31", "slug": "colour-and-shape" }
   ],
   recurring: [
