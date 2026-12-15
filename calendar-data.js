@@ -26,6 +26,7 @@ window.SFX_CALENDAR = {
     { "name": "$1 Easy Tiger LTO", "cat": "lto", "start": "2026-12-27", "end": "2027-01-23", "slug": "easy-tiger" },
     { "name": "Four Winds Collab", "cat": "collab", "date": "2026-12-30" },
     { "name": "2.9% Hazy IPA", "cat": "release", "date": "2027-01-06" },
+    { "name": "Heavy Fruit Tropics", "cat": "fruit", "date": "2027-01-08" },
     { "name": "Exp #89", "cat": "exp", "date": "2027-01-14" },
     { "name": "Coconuts Stout", "cat": "release", "date": "2027-01-20", "slug": "coconuts-stout" },
     { "name": "Oyster Stout", "cat": "release", "date": "2027-01-21" },
