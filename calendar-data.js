@@ -7,6 +7,7 @@ window.SFX_CALENDAR = {
   ],
   categories: [
     { "id": "exp", "label": "Experimental" },
+    { "id": "fruit", "label": "Heavy Fruit" },
     { "id": "collab", "label": "Collab" },
     { "id": "release", "label": "New release" },
     { "id": "lto", "label": "Wholesale $1 LTO" },
@@ -18,6 +19,7 @@ window.SFX_CALENDAR = {
     { "name": "$1 Premium Rice Lager LTO", "cat": "lto", "start": "2026-11-22", "end": "2026-12-26", "slug": "premium-rice-lager" },
     { "name": "Marshmellow Fluff", "cat": "release", "date": "2026-12-02", "slug": "marshmallow-fluff-ipa" },
     { "name": "Little Dry Stout", "cat": "release", "date": "2026-12-17", "slug": "little-dry-stout" },
+    { "name": "Heavy Fruit Blueberry Kush", "cat": "fruit", "date": "2026-12-18" },
     { "name": "Brewchacho' High Country", "cat": "release", "date": "2026-12-23" },
     { "name": "Double Infinity Limequat", "cat": "release", "date": "2026-12-23" },
     { "name": "Dead Air IPA (Bellwoods Collab)", "cat": "collab", "date": "2026-12-24" },
