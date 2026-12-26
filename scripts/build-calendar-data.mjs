@@ -42,6 +42,14 @@ function parseDate(s) {                       // "M/D/YYYY" or "YYYY-MM-DD" -> "
   if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return `${m[1]}-${m[2]}-${m[3]}`;
   console.warn(`Unparseable date: ${s}`); return null;
 }
+// Form timestamp "M/D/YYYY H:MM:SS" -> "YYYY-MM-DDTHH:MM:SS", in the sheet's own time. Only ever
+// compared with other stamps from the same sheet, so it carries no zone. Unreadable -> undefined,
+// which leaves `added` off the item rather than stopping the build.
+function parseStamp(s) {
+  const m = (s || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}) (\d{1,2}):(\d{2}):(\d{2})$/);
+  if (!m) { console.warn(`Unreadable timestamp: ${JSON.stringify(s)}`); return undefined; }
+  return `${m[3]}-${pad(m[1])}-${pad(m[2])}T${pad(m[4])}:${m[5]}:${m[6]}`;
+}
 function tidyName(raw) {
   let n = raw.replace(/\s+/g, " ").trim();
   if (/[A-Z]/.test(n) && n === n.toUpperCase())      // all-caps -> Title Case
@@ -110,28 +118,29 @@ rows.shift();
 
 const items = [], recurring = [], seen = new Set();
 for (const r of rows) {
-  const [, rawName, rawStart, rawEnd, type, rule] = r;
+  const [stamp, rawName, rawStart, rawEnd, type, rule] = r;
   const name = tidyName(rawName || ""); if (!name) continue;
   const start = parseDate(rawStart); if (!start) continue;
   let end = parseDate(rawEnd) || start;
   if (end < start) [end] = [start];
   const cat = categorise(name, type);
   const weekdays = parseRule(rule);
+  const added = parseStamp(stamp);              // the Team HR app counts items added since you last looked
 
   if (weekdays) {
     if (start > winEnd || (end !== start && end < winStart)) continue;
     const key = `R|${name.toLowerCase()}|${weekdays.join()}`;
-    if (!seen.has(key)) { seen.add(key); recurring.push({ name, cat, weekdays }); }
+    if (!seen.has(key)) { seen.add(key); recurring.push({ name, cat, weekdays, added }); }
     continue;
   }
   if (end > start) {
     if (start > winEnd || end < winStart) continue;
     const key = `S|${name.toLowerCase()}|${start}|${end}`;
-    if (!seen.has(key)) { seen.add(key); items.push({ name, cat, start, end }); }
+    if (!seen.has(key)) { seen.add(key); items.push({ name, cat, start, end, added }); }
   } else {
     if (start < winStart || start > winEnd) continue;
     const key = `D|${name.toLowerCase()}|${start}`;
-    if (!seen.has(key)) { seen.add(key); items.push({ name, cat, date: start }); }
+    if (!seen.has(key)) { seen.add(key); items.push({ name, cat, date: start, added }); }
   }
 }
 items.sort((a, b) => (a.date || a.start).localeCompare(b.date || b.start) || a.name.localeCompare(b.name));

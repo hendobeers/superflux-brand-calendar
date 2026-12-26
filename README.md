@@ -101,7 +101,7 @@ window.SFX_CALENDAR = {
   categories: [ { id: "core", label: "Standing Order" }, … ],    // legend, in order
   items: [
     // One-day item (release or event)
-    { name: "Evergreen", cat: "core", date: "2026-09-15" },
+    { name: "Evergreen", cat: "core", date: "2026-09-15", added: "2026-08-20T10:15:00" },
     // Date-range item (on tap / wholesale window) — renders as a bar across each week it touches
     { name: "$1 Colour & Shape LTO", cat: "lto", start: "2026-09-20", end: "2026-10-17" }
   ],
@@ -116,6 +116,9 @@ Rules:
 - Dates are ISO `YYYY-MM-DD`. An item has either `date` OR `start`+`end`, never both.
 - Use full names — nothing is truncated, chips wrap.
 - Keep `months` covering the current month or the page falls back to the first month listed. Rolling three months (current + 2) is the intended window; older months can be dropped.
+- `added` is when the form was submitted, in the sheet's own time. The page ignores it; the Team HR app
+  reads it to count what someone hasn't seen yet (the red number on its Company Calendar link), so don't
+  drop or rename it. A duplicate submission keeps the first one's date.
 - Every `cat` must be one of the IDs below. Unknown categories render black.
 
 ## Linking chips to the Brand Reference
