@@ -31,6 +31,7 @@ window.SFX_CALENDAR = {
     { "name": "Coconuts Stout", "cat": "release", "date": "2027-01-20", "added": "2026-11-04T12:33:40", "slug": "coconuts-stout" },
     { "name": "Oyster Stout", "cat": "release", "date": "2027-01-21", "added": "2026-11-04T12:33:03" },
     { "name": "$1 Happyness LTO", "cat": "lto", "start": "2027-01-24", "end": "2027-02-27", "added": "2026-12-01T09:09:07", "slug": "happyness" },
+    { "name": "$1 Premium Rice Lager LTO", "cat": "lto", "start": "2027-01-24", "end": "2027-02-27", "added": "2026-12-28T08:28:20", "slug": "premium-rice-lager" },
     { "name": "Raingod", "cat": "release", "date": "2027-01-26", "added": "2026-11-04T12:35:17" },
     { "name": "Colourer & Shapyest", "cat": "release", "date": "2027-01-28", "added": "2026-12-03T15:20:06", "slug": "colourer-and-shapyest" },
     { "name": "Exp #90", "cat": "exp", "date": "2027-01-29", "added": "2026-11-04T12:34:16" },
